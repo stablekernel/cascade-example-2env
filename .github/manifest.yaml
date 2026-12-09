@@ -54,7 +54,17 @@ ci:
             enabled: true
             comment: true
     state:
-        prod: {}
+        prod:
+            sha: 93a0aa5db2b1062b2e35b221081c16c5bf3e6d97
+            version: v0.1.0
+            committed_at: "2026-12-09T08:24:17Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: 93a0aa5db2b1062b2e35b221081c16c5bf3e6d97
+                    version: v0.1.0
+                    deployed_at: "2026-12-09T08:24:17Z"
+                    deployed_by: joshua-temple
         release:
             sha: 93a0aa5db2b1062b2e35b221081c16c5bf3e6d97
             version: v0.1.0
