@@ -8,8 +8,8 @@ ci:
       - staging
       - name: prod
         gha_environment: prod
-    cli_version: v1.2.4-rc.0
-    cli_version_sha: 38411f50f9b8b768f8706a0d1522077eee91fadf
+    cli_version: v1.3.0-rc.0
+    cli_version_sha: cca093a2a469f0e7c27f29e5ece65337784a11fd
     state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
     manifest_file: .github/manifest.yaml
     manifest_key: ci
@@ -88,7 +88,7 @@ ci:
           committed_by: github-actions[bot]
     staging:
       sha: 638d29c709192611b814c6dfbacb01ba5319c1ba
-      version: v0.2.0-rc.1
+      version: v1.3.0-rc.0
       committed_at: "2026-12-23T08:51:31Z"
       committed_by: github-actions[bot]
       builds:
