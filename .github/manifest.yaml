@@ -1,112 +1,112 @@
 ci:
-    config:
-        schema_version: 1
-        trunk_branch: main
-        triggers:
-            - src/**
-        environments:
-            - staging
-            - name: prod
-              gha_environment: prod
-        cli_version: v1.3.0-rc.1
-        cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
-        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-        manifest_file: .github/manifest.yaml
-        manifest_key: ci
-        builds:
-            - name: image
-              workflow: .github/workflows/build-image.yaml
-              triggers: []
-              state_tags:
-                - image_digest
-              matrix:
-                dimensions:
-                    arch:
-                        - amd64
-                        - arm64
-                    os:
-                        - linux
-                max_parallel: 2
-                fail_fast: false
-              artifact_upload:
-                upload: dist/**
-            - name: bundle
-              workflow: .github/workflows/build-bundle.yaml
-              triggers: []
-              artifact_upload:
-                downloads:
-                    - image
-        deploys:
-            - name: app
-              workflow: .github/workflows/deploy-app.yaml
-              triggers: []
-        publish:
-            workflow: .github/workflows/publish.yaml
-        dispatch_inputs:
-            force:
-                type: boolean
-                default: false
-                description: Force re-promote
-            reason:
-                type: string
-                description: Operator note for this manual run
-        pr_preview:
-            enabled: true
-            comment: true
-    state:
-        prod:
-            sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
-            version: v0.1.0
-            committed_at: "2026-12-25T08:52:47Z"
-            committed_by: joshua-temple
-            deploys:
-                app:
-                    sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
-                    version: v0.1.0
-                    deployed_at: "2026-12-25T08:52:47Z"
-                    deployed_by: joshua-temple
-            ref: rollback/prod
-            base_sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-            previous:
-                - sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                  version: v0.2.0
-                  committed_at: "2026-12-25T08:51:00Z"
-                  committed_by: joshua-temple
-                - sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
-                  version: v0.1.0
-                  committed_at: "2026-12-25T08:45:22Z"
-                  committed_by: joshua-temple
-        release:
-            sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-            version: v0.2.0
-            committed_at: "2026-12-25T08:51:00Z"
-            committed_by: joshua-temple
-            previous:
-                - sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
-                  version: v0.1.0
-                  committed_at: "2026-12-25T08:43:50Z"
-                  committed_by: github-actions[bot]
-        staging:
-            sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-            version: v0.2.0-rc.0
-            committed_at: "2026-12-25T08:49:27Z"
-            committed_by: joshua-temple
-            builds:
-                bundle:
-                    sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                    successful_sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                    artifact_id: bundle-d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                image:
-                    sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                    successful_sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                    artifact_id: image-linux-arm64
-            deploys:
-                app:
-                    sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-                    deployed_at: "2026-12-25T08:49:27Z"
-                    deployed_by: joshua-temple
-    latest_release:
-        version: v0.2.0
-        sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
-        released_on: "2026-12-25T08:51:00Z"
-        released_by: joshua-temple
+  config:
+    schema_version: 1
+    trunk_branch: main
+    triggers:
+      - src/**
+    environments:
+      - staging
+      - name: prod
+        gha_environment: prod
+    cli_version: v1.3.0-rc.1
+    cli_version_sha: 8aeb4961ab2b736606465f4599d9cfb76a6337e3
+    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+    manifest_file: .github/manifest.yaml
+    manifest_key: ci
+    builds:
+      - name: image
+        workflow: .github/workflows/build-image.yaml
+        triggers: []
+        state_tags:
+          - image_digest
+        matrix:
+          dimensions:
+            arch:
+              - amd64
+              - arm64
+            os:
+              - linux
+          max_parallel: 2
+          fail_fast: false
+        artifact_upload:
+          upload: dist/**
+      - name: bundle
+        workflow: .github/workflows/build-bundle.yaml
+        triggers: []
+        artifact_upload:
+          downloads:
+            - image
+    deploys:
+      - name: app
+        workflow: .github/workflows/deploy-app.yaml
+        triggers: []
+    publish:
+      workflow: .github/workflows/publish.yaml
+    dispatch_inputs:
+      force:
+        type: boolean
+        default: false
+        description: Force re-promote
+      reason:
+        type: string
+        description: Operator note for this manual run
+    pr_preview:
+      enabled: true
+      comment: true
+  state:
+    prod:
+      sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
+      version: v0.1.0
+      committed_at: "2026-12-25T08:52:47Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
+          version: v0.1.0
+          deployed_at: "2026-12-25T08:52:47Z"
+          deployed_by: joshua-temple
+      ref: rollback/prod
+      base_sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
+      previous:
+        - sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
+          version: v0.2.0
+          committed_at: "2026-12-25T08:51:00Z"
+          committed_by: joshua-temple
+        - sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
+          version: v0.1.0
+          committed_at: "2026-12-25T08:45:22Z"
+          committed_by: joshua-temple
+    release:
+      sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
+      version: v0.2.0
+      committed_at: "2026-12-25T08:51:00Z"
+      committed_by: joshua-temple
+      previous:
+        - sha: 9c5317928df7e3d512b2e1d8a4f8a3b6a64e24f0
+          version: v0.1.0
+          committed_at: "2026-12-25T08:43:50Z"
+          committed_by: github-actions[bot]
+    staging:
+      sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+      version: v0.2.0-rc.1
+      committed_at: "2026-12-25T08:55:08Z"
+      committed_by: github-actions[bot]
+      builds:
+        bundle:
+          sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+          successful_sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+          artifact_id: bundle-dispatch-sentinel-51756646468-14246
+        image:
+          sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+          successful_sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+          artifact_id: image-linux-arm64
+      deploys:
+        app:
+          sha: 7a89606e2b34a71a0a64487e23075d45669e5c0d
+          deployed_at: "2026-12-25T08:55:08Z"
+          deployed_by: github-actions[bot]
+  latest_release:
+    version: v0.2.0
+    sha: d6a1e3cb05021641a0f8c186872d21c7d7b821af
+    released_on: "2026-12-25T08:51:00Z"
+    released_by: joshua-temple
